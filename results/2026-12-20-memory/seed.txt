@@ -1,0 +1,4 @@
+model: sonnet, effort: medium
+turns: 31
+seconds: 59.806
+cost: $0.27

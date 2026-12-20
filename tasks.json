@@ -1,0 +1,132 @@
+{
+  "repo": "https://github.com/get-brickkit/brick.git",
+  "commit": "4463f943996243d6856de08e57d8a28e2908308d",
+  "strip": [
+    "CLAUDE.md",
+    "AGENTS.md",
+    "skills"
+  ],
+  "tasks": [
+    {
+      "id": "T01",
+      "prompt": "Product request: when a host cancels a booking, another guest must be able to book that same time slot. Which exact code in this repo makes a cancelled booking not block a new booking at the same start time for the same host? Give the file path and the specific construct.",
+      "must": [
+        "booking\\.table\\.ts",
+        "booking_host_confirmed_start|uniqueIndex|unique index"
+      ]
+    },
+    {
+      "id": "T02",
+      "prompt": "Ops wants to keep chat messages longer before they are deleted. Where is the retention period configured, and what is its default value? Give the file path and the value.",
+      "must": [
+        "chat/src/secrets\\.ts",
+        "\\b30\\b"
+      ]
+    },
+    {
+      "id": "T03",
+      "prompt": "Customers receive a \"Your payment failed\" email in the billing example. Which file sends that email, and which event triggers it? Give the file path and the event name.",
+      "must": [
+        "send-dunning-email\\.listener\\.ts",
+        "paymentFailed"
+      ]
+    },
+    {
+      "id": "T04",
+      "prompt": "In the core framework, rate limits that count per IP: which function computes the client address that gets counted, and how does it group IPv6 addresses? Give the file path, the function name and the grouping.",
+      "must": [
+        "rate-limit\\.ts",
+        "clientAddress",
+        "/64"
+      ]
+    },
+    {
+      "id": "T05",
+      "prompt": "The lint command should warn when an action is public and anyone can call it an unlimited number of times. Which lint rule implements that check? Give the rule name and the file path.",
+      "must": [
+        "public-rate-limit",
+        "lint/rules/checks\\.ts"
+      ]
+    },
+    {
+      "id": "T06",
+      "prompt": "When a client sends a request body that is too large, the server answers HTTP 413. Which function builds that 413 response? Give the file path and the function name.",
+      "must": [
+        "body-limit\\.ts",
+        "payloadTooLarge"
+      ]
+    },
+    {
+      "id": "T07",
+      "prompt": "In the chat example, when someone posts a message, how does it reach the other people in the room in real time? Give the file path of the code that pushes it out, and the event that triggers it.",
+      "must": [
+        "broadcast-message\\.listener\\.ts",
+        "messagePosted"
+      ]
+    },
+    {
+      "id": "T08",
+      "prompt": "A field marked as secret must never show up in log output. Which function replaces secrets inside a log line, and what placeholder does it put in their place? Give the file path, the function name and the placeholder.",
+      "must": [
+        "sensitive\\.ts",
+        "redactText|redactValues",
+        "\\[REDACTED\\]"
+      ]
+    },
+    {
+      "id": "T09",
+      "prompt": "For Stripe webhooks: which function checks the Stripe signature, and by default how old can the signed timestamp be before the webhook is rejected? Give the file path, the function name and the default.",
+      "must": [
+        "webhook-verifiers\\.ts",
+        "stripeSignature",
+        "5 min|5-min|five min|5 \\* 60|300 ?s|300,? ?000|300_000"
+      ]
+    },
+    {
+      "id": "T10",
+      "prompt": "A scheduled job uses the catch-up mode that skips missed runs. How late can a due time be on its first try before that run counts as missed? Give the file path and the value.",
+      "must": [
+        "scheduler\\.ts",
+        "60[_,]?000|60 ?s|60 seconds|one minute|1 minute"
+      ]
+    },
+    {
+      "id": "T11",
+      "prompt": "Events are delivered through an outbox table. What states can an outbox row be in? Give the file path and the full list of states.",
+      "must": [
+        "outbox\\.ts",
+        "pending",
+        "claimed",
+        "delivered",
+        "dead"
+      ]
+    },
+    {
+      "id": "T12",
+      "prompt": "In the booking example, guests get a reminder email before their booking. How long before the start time is it sent, and how does it avoid emailing about a booking that was cancelled in the meantime? Give the file path.",
+      "must": [
+        "send-reminder\\.listener\\.ts",
+        "day|24 ?h",
+        "cancel"
+      ]
+    },
+    {
+      "id": "T13",
+      "prompt": "Agents can read the app logs through the dev dashboard MCP endpoint. Which file defines those log tools, and what are the tool names? Give the file path and the names.",
+      "must": [
+        "dashboard-mcp-logs\\.ts",
+        "search_logs",
+        "list_reloads"
+      ]
+    },
+    {
+      "id": "T14",
+      "prompt": "The chat history endpoint returns messages in pages. What is the default page size, what is the maximum a caller can ask for, and where are they set? Give the file path and both numbers.",
+      "must": [
+        "history\\.action\\.ts",
+        "\\b20\\b",
+        "\\b100\\b"
+      ]
+    }
+  ]
+}
